@@ -33,25 +33,51 @@ namespace ocs2::legged_robot
         scalar_t resolveTargetBaseHeight(const vector_t& currentPose, const vector_t& targetPose);
         bool shouldCommitToLowerStep(const vector_t& currentPose, const vector_t& targetPose,
                                      scalar_t currentTerrainHeight) const;
-
+        
+        // added
         TargetTrajectories targetPoseToTargetTrajectories(const vector_t& targetPose,
-                                                          const SystemObservation& observation,
-                                                          const scalar_t& targetReachingTime)
+                            const SystemObservation& observation,
+                            const scalar_t& targetReachingTime)
         {
-            // desired time trajectory
             const scalar_array_t timeTrajectory{observation.time, targetReachingTime};
 
-            // desired state trajectory
-            vector_t currentPose = observation.state.segment<6>(6);
-            vector_array_t stateTrajectory(2, vector_t::Zero(observation.state.size()));
-            stateTrajectory[0] << vector_t::Zero(6), currentPose, default_joint_state_;
-            stateTrajectory[1] << vector_t::Zero(6), targetPose, default_joint_state_;
+            vector_array_t stateTrajectory(2, observation.state);
+            stateTrajectory[0] = observation.state;
+            stateTrajectory[1] = observation.state;
+            stateTrajectory[1].segment<6>(6) = targetPose;
 
-            // desired input trajectory (just right dimensions, they are not used)
+            const int jointDim = static_cast<int>(default_joint_state_.size());
+            const int jointStart = static_cast<int>(stateTrajectory[1].size()) - jointDim;
+            if (jointDim > 0 && jointStart >= 0)
+            {
+                stateTrajectory[0].segment(jointStart, jointDim) = default_joint_state_;
+                stateTrajectory[1].segment(jointStart, jointDim) = default_joint_state_;
+            }
+
             const vector_array_t inputTrajectory(2, vector_t::Zero(observation.input.size()));
 
             return {timeTrajectory, stateTrajectory, inputTrajectory};
         }
+        // ended
+
+        // TargetTrajectories targetPoseToTargetTrajectories(const vector_t& targetPose,
+        //                                                   const SystemObservation& observation,
+        //                                                   const scalar_t& targetReachingTime)
+        // {
+        //     // desired time trajectory
+        //     const scalar_array_t timeTrajectory{observation.time, targetReachingTime};
+
+        //     // desired state trajectory
+        //     vector_array_t stateTrajectory(2, observation.state);
+        //     stateTrajectory[0] = observation.state;
+        //     stateTrajectory[1] = observation.state;
+        //     stateTrajectory[1].segment<6>(6) = targetPose;
+
+        //     // desired input trajectory (just right dimensions, they are not used)
+        //     const vector_array_t inputTrajectory(2, vector_t::Zero(observation.input.size()));
+
+        //     return {timeTrajectory, stateTrajectory, inputTrajectory};
+        // }
 
         CtrlInterfaces& ctrl_component_;
         std::shared_ptr<ReferenceManagerInterface> referenceManagerPtr_;

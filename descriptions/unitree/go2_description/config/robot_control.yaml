@@ -97,7 +97,11 @@ ocs2_quadruped_controller:
     enable_perceptive_foot_collision_constraint: true
     enable_perceptive_body_collision_constraint: false
     feet_force_threshold: 20.0
-#    default_kd: 3.5
+    default_kp: 20.0
+    default_kd: 2.5
+    warmup_kp: 20.0
+    warmup_kd: 2.5
+    warmup_duration: 0.35
     joints:
       - FL_hip_joint
       - FL_thigh_joint

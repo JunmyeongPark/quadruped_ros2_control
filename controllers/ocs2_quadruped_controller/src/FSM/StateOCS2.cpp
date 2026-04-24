@@ -10,6 +10,10 @@
 #include <ocs2_quadruped_controller/wbc/WeightedWbc.h>
 #include <ocs2_sqp/SqpMpc.h>
 
+// added
+#include "ocs2_quadruped_controller/perceptive/interface/PerceptiveLeggedReferenceManager.h"
+// ended
+
 namespace ocs2::legged_robot
 {
     StateOCS2::StateOCS2(CtrlInterfaces& ctrl_interfaces,
@@ -20,8 +24,17 @@ namespace ocs2::legged_robot
     {
         node_->declare_parameter("default_kp", default_kp_);
         node_->declare_parameter("default_kd", default_kd_);
+
         default_kp_ = node_->get_parameter("default_kp").as_double();
         default_kd_ = node_->get_parameter("default_kd").as_double();
+        
+
+        // added
+        node_->declare_parameter("perceptive_foot_placement_activation_delay", foot_placement_activation_delay_);
+        foot_placement_activation_delay_ =
+            node_->get_parameter("perceptive_foot_placement_activation_delay").as_double();
+        // ended
+
 
         // selfCollisionVisualization_.reset(new LeggedSelfCollisionVisualization(leggedInterface_->getPinocchioInterface(),
         //                                                                        leggedInterface_->getGeometryInterface(), pinocchioMapping, nh));
@@ -39,6 +52,27 @@ namespace ocs2::legged_robot
     void StateOCS2::enter()
     {
         ctrl_component_->init();
+        
+        // added
+        auto* perceptiveReferenceManager =
+            dynamic_cast<PerceptiveLeggedReferenceManager*>(
+                ctrl_component_->legged_interface_->getReferenceManagerPtr().get());
+
+        if (perceptiveReferenceManager != nullptr)
+        {
+            const scalar_t enableTime =
+                ctrl_component_->observation_.time + foot_placement_activation_delay_;
+
+            perceptiveReferenceManager->setFootPlacementEnableAfterTime(enableTime);
+
+            RCLCPP_INFO(node_->get_logger(),
+                        "Foot placement constraint delayed until t=%.3f (current=%.3f, delay=%.3f)",
+                        enableTime,
+                        ctrl_component_->observation_.time,
+                        foot_placement_activation_delay_);
+        }
+        // ended
+        
     }
 
     void StateOCS2::run(const rclcpp::Time& /**time**/,
@@ -89,6 +123,9 @@ namespace ocs2::legged_robot
         // Visualization
         ctrl_component_->visualizer_->update(ctrl_component_->mpc_mrt_interface_->getPolicy(),
                                              ctrl_component_->mpc_mrt_interface_->getCommand());
+        ctrl_component_->appendOcs2DebugCsv(optimized_state_, optimized_input_, planned_mode);
+        ctrl_component_->appendMpcWbcDebugCsv(optimized_state_, optimized_input_, torque, pos_des, vel_des,
+                                               default_kp_, default_kd_, planned_mode);
     }
 
     void StateOCS2::exit()

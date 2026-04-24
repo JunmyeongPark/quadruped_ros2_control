@@ -10,7 +10,9 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <fstream>
 #include <nav_msgs/msg/path.hpp>
+#include <visualization_msgs/msg/marker_array.hpp>
 #include <ocs2_mpc/SystemObservation.h>
 #include <ocs2_quadruped_controller/estimator/StateEstimateBase.h>
 #include <ocs2_quadruped_controller/interface/LeggedInterface.h>
@@ -43,6 +45,10 @@ namespace ocs2::legged_robot
         void setupStateEstimate(const std::string& estimator_type);
         void updateState(const rclcpp::Time& time, const rclcpp::Duration& period);
         void init();
+        void appendOcs2DebugCsv(const vector_t& optimizedState, const vector_t& optimizedInput, size_t plannedMode);
+        void appendMpcWbcDebugCsv(const vector_t& optimizedState, const vector_t& optimizedInput,
+                                  const vector_t& torque, const vector_t& pos_des, const vector_t& vel_des,
+                                  double kp, double kd, size_t plannedMode);
 
         std::shared_ptr<rclcpp_lifecycle::LifecycleNode> node_;
         std::unique_ptr<LeggedInterface> legged_interface_;
@@ -66,9 +72,13 @@ namespace ocs2::legged_robot
         void setupLeggedInterface();
         void setupMpc();
         void setupMrt();
+        void initializeDebugCsvLogs();
+        void initializeMpcWbcCsvLogs();
         void alignPerceptiveBaseHeightToTerrain();
         void publishPerceptiveReferencePaths();
+        void publishPerceptiveTrajectoryDebugMarkers();
         void logPerceptiveFootPlacementDebug();
+        void logPerceptiveTrajectoryDebug();
         std::optional<scalar_t> samplePerceptiveTerrainHeight(scalar_t x, scalar_t y) const;
 
         bool enable_perceptive_ = false;
@@ -91,10 +101,24 @@ namespace ocs2::legged_robot
         std::unique_ptr<SphereVisualization> sphereVisualizationPtr_;
         rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr rawReferencePathPublisherPtr_;
         rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr terrainAwareReferencePathPublisherPtr_;
+        rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr trajectoryDebugMarkerPublisherPtr_;
         scalar_t lastReferencePathPublishTime_ = std::numeric_limits<scalar_t>::lowest();
         scalar_t minReferencePathPublishTimeDifference_ = 0.1;
         scalar_t lastFootPlacementDebugLogTime_ = std::numeric_limits<scalar_t>::lowest();
         scalar_t minFootPlacementDebugLogTimeDifference_ = 0.5;
+        scalar_t lastTrajectoryDebugLogTime_ = std::numeric_limits<scalar_t>::lowest();
+        scalar_t minTrajectoryDebugLogTimeDifference_ = 0.5;
+        scalar_t lastDebugCsvLogTime_ = std::numeric_limits<scalar_t>::lowest();
+        scalar_t minDebugCsvLogTimeDifference_ = 0.05;
+        std::ofstream debugCsvRunFile_;
+        std::ofstream debugCsvLatestFile_;
+        std::string debugCsvRunPath_;
+        std::string debugCsvLatestPath_;
+
+        std::ofstream mpcWbcCsvRunFile_;
+        std::ofstream mpcWbcCsvLatestFile_;
+        std::string mpcWbcCsvRunPath_;
+        std::string mpcWbcCsvLatestPath_;
 
         std::vector<std::string> joint_names_;
         std::vector<std::string> feet_names_;

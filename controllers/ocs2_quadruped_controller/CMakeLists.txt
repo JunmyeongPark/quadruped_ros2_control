@@ -40,6 +40,7 @@ endforeach ()
 add_library(${PROJECT_NAME} SHARED
         src/Ocs2QuadrupedController.cpp
         src/FSM/StateOCS2.cpp
+        src/FSM/StateOcs2Warmup.cpp
 
         src/estimator/GroundTruth.cpp
         src/estimator/LinearKalmanFilter.cpp

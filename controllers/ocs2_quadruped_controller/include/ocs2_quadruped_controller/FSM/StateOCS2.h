@@ -51,6 +51,10 @@ namespace ocs2::legged_robot
         double default_kp_ = 0;
         double default_kd_ = 6;
 
+        // added
+        double foot_placement_activation_delay_ = 0.0;
+        // ended
+        
         vector_t optimized_state_, optimized_input_;
     };
 }

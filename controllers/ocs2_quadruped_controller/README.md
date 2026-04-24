@@ -117,3 +117,22 @@ ros2 launch ocs2_quadruped_controller mujoco.launch.py pkg_description:=go2_desc
 source ~/ros2_ws/install/setup.bash
 ros2 launch ocs2_quadruped_controller gazebo.launch.py pkg_description:=go2_description
 ```
+
+### 3.4 Static Terrain Data from unitree_mujoco
+To use the perceptive OCS2 pipeline with a MuJoCo terrain scene such as `basic_step.xml`, point the launch file to the
+directory that contains the scene XML files from `unitree_mujoco`.
+
+```bash
+ros2 launch ocs2_quadruped_controller mujoco.launch.py \
+  pkg_description:=go2_description \
+  enable_perceptive:=true \
+  publish_static_terrain:=true \
+  terrain_scene_root:=~/unitree_mujoco/unitree_robots/go2 \
+  terrain_scene_file:=basic_step
+```
+
+You can also export the default root once and reuse it:
+
+```bash
+export UNITREE_MUJOCO_SCENE_ROOT=~/unitree_mujoco/unitree_robots/go2
+```

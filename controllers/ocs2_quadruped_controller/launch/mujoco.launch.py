@@ -11,10 +11,19 @@ from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import PathJoinSubstitution
 
 package_controller = "ocs2_quadruped_controller"
-scene_root_dir = "/home/tony/unitree_mujoco/unitree_robots/go2"
+repo_root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+workspace_scene_root_dir = os.path.join(
+    os.path.dirname(repo_root_dir), "unitree_mujoco", "unitree_robots", "go2"
+)
+default_scene_root_dir = os.path.expanduser(
+    os.environ.get(
+        "UNITREE_MUJOCO_SCENE_ROOT",
+        workspace_scene_root_dir if os.path.isdir(workspace_scene_root_dir) else "~/unitree_mujoco/unitree_robots/go2",
+    )
+)
 
 
-def resolve_scene_file(scene_name: str) -> str:
+def resolve_scene_file(scene_root_dir: str, scene_name: str) -> str:
     expanded = os.path.expanduser(scene_name)
     if os.path.isabs(expanded):
         return expanded
@@ -36,7 +45,8 @@ def launch_setup(context, *args, **kwargs):
         context.launch_configurations['perceptive_foot_placement_boundary_margin'])
     publish_static_terrain = context.launch_configurations['publish_static_terrain'].lower() in ("true", "1", "yes", "on")
     terrain_smoothing_radius = float(context.launch_configurations['terrain_smoothing_radius'])
-    terrain_scene_file = resolve_scene_file(context.launch_configurations['terrain_scene_file'])
+    terrain_scene_root = os.path.expanduser(context.launch_configurations['terrain_scene_root'])
+    terrain_scene_file = resolve_scene_file(terrain_scene_root, context.launch_configurations['terrain_scene_file'])
     pkg_path = os.path.join(get_package_share_directory(package_description))
 
     with tempfile.NamedTemporaryFile(
@@ -266,7 +276,13 @@ def generate_launch_description():
     terrain_scene_file = DeclareLaunchArgument(
         'terrain_scene_file',
         default_value='basic_step',
-        description=f"MuJoCo scene name under {scene_root_dir} (for example: basic_step or basic_step.xml)"
+        description='MuJoCo scene name or absolute XML path (for example: basic_step or basic_step.xml)'
+    )
+
+    terrain_scene_root = DeclareLaunchArgument(
+        'terrain_scene_root',
+        default_value=default_scene_root_dir,
+        description='Directory that contains MuJoCo terrain XML files such as basic_step.xml'
     )
 
     return LaunchDescription([
@@ -279,6 +295,7 @@ def generate_launch_description():
         perceptive_foot_placement_boundary_margin,
         publish_static_terrain,
         terrain_smoothing_radius,
+        terrain_scene_root,
         terrain_scene_file,
         OpaqueFunction(function=launch_setup),
     ])

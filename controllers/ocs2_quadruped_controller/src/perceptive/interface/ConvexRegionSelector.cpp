@@ -105,17 +105,59 @@ namespace ocs2::legged_robot
                     const scalar_t stanceDuration = standFinalTime - standStartTime;
                     const scalar_t standSelectionTime =
                         std::min(standFinalTime, standStartTime + std::min<scalar_t>(0.05, 0.15 * stanceDuration));
-
+                    
+                    
+                    // added
                     if (!numerics::almost_eq(standSelectionTime, lastStandMiddleTime))
                     {
-                        vector3_t footPos = getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
+                        const bool isInitialStandingPhase =
+                            (standStartTime < initTime && initTime < standFinalTime);
+
+                        vector3_t footPos;
+
+                        // Nominal foothold is always computed — needed for the stance-width guard below.
+                        const vector3_t nominalPos =
+                            getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
+
+                        if (isInitialStandingPhase)
+                        {
+                            // OCS 진입 시 이미 접지 중인 실제 발 위치를 polygon anchor로 사용
+                            footPos = endEffectorKinematicsPtr_->getPosition(initState)[leg];
+
+                            // Guard: if the measured foot is significantly narrower than the nominal
+                            // (e.g., due to terrain transition effects), fall back to nominal to
+                            // prevent latching a too-narrow polygon anchor that persists on-slope.
+                            const scalar_t bodyY =
+                                centroidal_model::getBasePose(initState, info_)(1);
+                            const scalar_t measAbsY = std::abs(footPos.y() - bodyY);
+                            const scalar_t nomAbsY  = std::abs(nominalPos.y() - bodyY);
+                            if (nomAbsY > 0.04 && measAbsY < 0.75 * nomAbsY)
+                            {
+                                footPos = nominalPos;
+                            }
+
+                            // 가능하면 현재 XY에서 terrain height로 z를 보정
+                            if (const auto terrainHeight = sampleTerrainHeight(footPos.x(), footPos.y()))
+                            {
+                                footPos.z() = *terrainHeight;
+                            }
+                        }
+                        else
+                        {
+                            // 이후 구간은 기존 계획 기반 nominal foothold 유지
+                            footPos = nominalPos;
+                        }
+
                         auto penaltyFunction = [](const vector3_t& /*projectedPoint*/) { return 0.0; };
                         const auto projection = getBestPlanarRegionAtPositionInWorld(
                             footPos, planarTerrain_.planarRegions, penaltyFunction);
+
                         scalar_t growthFactor = 1.05;
                         const auto convexRegion = convex_plane_decomposition::growConvexPolygonInsideShape(
-                            projection.regionPtr->boundaryWithInset.boundary, projection.positionInTerrainFrame,
-                            numVertices_, growthFactor);
+                            projection.regionPtr->boundaryWithInset.boundary,
+                            projection.positionInTerrainFrame,
+                            numVertices_,
+                            growthFactor);
 
                         feetProjections_[leg][i] = projection;
                         convexPolygons_[leg][i] = convexRegion;
@@ -123,6 +165,26 @@ namespace ocs2::legged_robot
                         middleTimes_[leg].push_back(standSelectionTime);
                         lastStandMiddleTime = standSelectionTime;
                     }
+                    // ended
+
+
+                    // if (!numerics::almost_eq(standSelectionTime, lastStandMiddleTime))
+                    // {
+                    //     vector3_t footPos = getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
+                    //     auto penaltyFunction = [](const vector3_t& /*projectedPoint*/) { return 0.0; };
+                    //     const auto projection = getBestPlanarRegionAtPositionInWorld(
+                    //         footPos, planarTerrain_.planarRegions, penaltyFunction);
+                    //     scalar_t growthFactor = 1.05;
+                    //     const auto convexRegion = convex_plane_decomposition::growConvexPolygonInsideShape(
+                    //         projection.regionPtr->boundaryWithInset.boundary, projection.positionInTerrainFrame,
+                    //         numVertices_, growthFactor);
+
+                    //     feetProjections_[leg][i] = projection;
+                    //     convexPolygons_[leg][i] = convexRegion;
+                    //     nominalFootholds_[leg][i] = footPos;
+                    //     middleTimes_[leg].push_back(standSelectionTime);
+                    //     lastStandMiddleTime = standSelectionTime;
+                    // }
                     else
                     {
                         feetProjections_[leg][i] = feetProjections_[leg][i - 1];
@@ -215,9 +277,8 @@ namespace ocs2::legged_robot
         R << cos(z), -sin(z), 0, // clang-format off
              sin(z), cos(z), 0,
              0, 0, 1;  // clang-format on
-        //  return endEffectorKinematicsPtr_->getPosition(targetTrajectories.getDesiredState(time))[leg] + feedback;
-        return endEffectorKinematicsPtr_->getPosition(targetTrajectories.getDesiredState(time))[leg] - R.transpose() *
-            offsetVector;
+        return endEffectorKinematicsPtr_->getPosition(targetTrajectories.getDesiredState(time))[leg]
+               - R.transpose() * offsetVector + feedback;
     }
 
     std::optional<scalar_t> ConvexRegionSelector::sampleTerrainHeight(const scalar_t x, const scalar_t y) const

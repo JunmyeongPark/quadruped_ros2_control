@@ -14,19 +14,69 @@ namespace ocs2::legged_robot
 {
     namespace
     {
-        std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>> extractBasePath(
+        PerceptiveLeggedReferenceManager::position_path_t extractBasePath(
             const TargetTrajectories& targetTrajectories,
-            const CentroidalModelInfo& info)
+            const CentroidalModelInfo& info,
+            const scalar_array_t& sampleTimes)
         {
-            std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>> basePath;
-            basePath.reserve(targetTrajectories.stateTrajectory.size());
+            PerceptiveLeggedReferenceManager::position_path_t basePath;
+            basePath.reserve(sampleTimes.size());
 
-            for (const auto& state : targetTrajectories.stateTrajectory)
+            for (const auto time : sampleTimes)
             {
+                const auto state = targetTrajectories.getDesiredState(time);
                 basePath.push_back(centroidal_model::getBasePose(state, info).head<3>());
             }
 
             return basePath;
+        }
+
+        PerceptiveLeggedReferenceManager::foot_position_paths_t extractFootTargetPaths(
+            const TargetTrajectories& targetTrajectories,
+            const EndEffectorKinematics<scalar_t>& endEffectorKinematics,
+            size_t numFeet,
+            const scalar_array_t& sampleTimes)
+        {
+            PerceptiveLeggedReferenceManager::foot_position_paths_t footPaths;
+            for (size_t leg = 0; leg < numFeet; ++leg)
+            {
+                footPaths[leg].reserve(sampleTimes.size());
+            }
+
+            for (const auto time : sampleTimes)
+            {
+                const auto positions = endEffectorKinematics.getPosition(targetTrajectories.getDesiredState(time));
+                for (size_t leg = 0; leg < numFeet; ++leg)
+                {
+                    footPaths[leg].push_back(positions[leg]);
+                }
+            }
+
+            return footPaths;
+        }
+
+        scalar_array_t buildSampleTimes(scalar_t initTime, scalar_t finalTime, size_t numSamples)
+        {
+            scalar_array_t sampleTimes;
+            if (numSamples == 0)
+            {
+                return sampleTimes;
+            }
+
+            if (numSamples == 1 || finalTime <= initTime)
+            {
+                sampleTimes.push_back(initTime);
+                return sampleTimes;
+            }
+
+            sampleTimes.reserve(numSamples);
+            const auto duration = finalTime - initTime;
+            for (size_t i = 0; i < numSamples; ++i)
+            {
+                const auto alpha = static_cast<scalar_t>(i) / static_cast<scalar_t>(numSamples - 1);
+                sampleTimes.push_back(initTime + alpha * duration);
+            }
+            return sampleTimes;
         }
 
         scalar_t clampSymmetric(scalar_t value, scalar_t limit)
@@ -89,6 +139,7 @@ namespace ocs2::legged_robot
                                                             TargetTrajectories& targetTrajectories,
                                                             ModeSchedule& modeSchedule)
     {
+        constexpr size_t kTrajectoryDebugSamples = 41;
         const auto timeHorizon = finalTime - initTime;
         modeSchedule = getGaitSchedule()->getModeSchedule(initTime - timeHorizon, finalTime + timeHorizon);
         
@@ -187,27 +238,62 @@ namespace ocs2::legged_robot
             targetTrajectories = newTargetTrajectories;
         }
 
-        // Footstep
-        convexRegionSelectorPtr_->update(modeSchedule, initTime, initState, rawTargetTrajectories);
+        // Footstep — terrain-aware trajectories so pitch correction in
+        // getNominalFoothold (offsetVector) activates correctly on slopes.
+        convexRegionSelectorPtr_->update(modeSchedule, initTime, initState, targetTrajectories);
 
         // Swing trajectory
         updateSwingTrajectoryPlanner(initTime, initState, modeSchedule);
 
         {
             std::lock_guard lock(latestReferenceTrajectoriesMutex_);
-            latestRawBasePath_ = extractBasePath(rawTargetTrajectories, info_);
-            latestTerrainAwareBasePath_ = extractBasePath(targetTrajectories, info_);
+            const auto sampleTimes = buildSampleTimes(initTime, finalTime, kTrajectoryDebugSamples);
+
+            latestRawBasePath_ = extractBasePath(rawTargetTrajectories, info_, sampleTimes);
+            latestTerrainAwareBasePath_ = extractBasePath(targetTrajectories, info_, sampleTimes);
             latestFootPlacementDebugInfo_.time = initTime;
             latestFootPlacementDebugInfo_.contactFlags = getContactFlags(initTime);
             latestFootPlacementDebugInfo_.footPlacementFlags = getFootPlacementFlags(initTime);
             latestFootPlacementDebugInfo_.initStandFinalTimes = convexRegionSelectorPtr_->getInitStandFinalTimes();
+
+            latestTrajectoryDebugInfo_.time = initTime;
+            latestTrajectoryDebugInfo_.sampleTimes = sampleTimes;
+            latestTrajectoryDebugInfo_.rawBasePath = latestRawBasePath_;
+            latestTrajectoryDebugInfo_.terrainAwareBasePath = latestTerrainAwareBasePath_;
+            latestTrajectoryDebugInfo_.rawFootTargetPaths = extractFootTargetPaths(
+                rawTargetTrajectories, *endEffectorKinematicsPtr_, info_.numThreeDofContacts, sampleTimes);
+            latestTrajectoryDebugInfo_.terrainAwareFootTargetPaths = extractFootTargetPaths(
+                targetTrajectories, *endEffectorKinematicsPtr_, info_.numThreeDofContacts, sampleTimes);
+
             for (size_t leg = 0; leg < info_.numThreeDofContacts; ++leg)
             {
                 const auto projection = convexRegionSelectorPtr_->getProjection(leg, initTime);
+                const auto middleTimes = convexRegionSelectorPtr_->getMiddleTimes(leg);
                 latestFootPlacementDebugInfo_.polygonVertexCounts[leg] =
                     convexRegionSelectorPtr_->getConvexPolygon(leg, initTime).size();
                 latestFootPlacementDebugInfo_.projectionHeights[leg] =
                     projection.regionPtr == nullptr ? std::numeric_limits<scalar_t>::quiet_NaN() : projection.positionInWorld.z();
+
+                latestTrajectoryDebugInfo_.nominalFootholdPaths[leg].clear();
+                latestTrajectoryDebugInfo_.projectionPaths[leg].clear();
+                latestTrajectoryDebugInfo_.footholdTimes[leg].clear();
+                latestTrajectoryDebugInfo_.nominalFootholdPaths[leg].reserve(middleTimes.size());
+                latestTrajectoryDebugInfo_.projectionPaths[leg].reserve(middleTimes.size());
+                latestTrajectoryDebugInfo_.footholdTimes[leg].reserve(middleTimes.size());
+
+                for (const auto middleTime : middleTimes)
+                {
+                    const auto middleProjection = convexRegionSelectorPtr_->getProjection(leg, middleTime);
+                    if (middleProjection.regionPtr == nullptr)
+                    {
+                        continue;
+                    }
+
+                    latestTrajectoryDebugInfo_.footholdTimes[leg].push_back(middleTime);
+                    latestTrajectoryDebugInfo_.projectionPaths[leg].push_back(middleProjection.positionInWorld);
+                    latestTrajectoryDebugInfo_.nominalFootholdPaths[leg].push_back(
+                        convexRegionSelectorPtr_->getNominalFootholds(leg, middleTime));
+                }
             }
             hasLatestReferenceTrajectories_ = true;
         }
@@ -359,17 +445,43 @@ namespace ocs2::legged_robot
         return {liftOffHeights, touchDownHeights};
     }
 
+    // contact_flag_t PerceptiveLeggedReferenceManager::getFootPlacementFlags(scalar_t time) const
+    // {
+    //     contact_flag_t flag;
+    //     const auto finalTime = convexRegionSelectorPtr_->getInitStandFinalTimes();
+    //     for (int i = 0; i < flag.size(); ++i)
+    //     {
+    //         flag[i] = getContactFlags(time)[i] && time >= finalTime[i];
+    //     }
+    //     return flag;
+    // }
+
+    // added
     contact_flag_t PerceptiveLeggedReferenceManager::getFootPlacementFlags(scalar_t time) const
     {
         contact_flag_t flag;
+        flag.fill(false);
+
+        // OCS 진입 직후 일정 시간 동안은 foot placement constraint 전체 비활성화
+        if (time < footPlacementEnableAfterTime_)
+        {
+            return flag;
+        }
+
         const auto finalTime = convexRegionSelectorPtr_->getInitStandFinalTimes();
+        const auto contactFlags = getContactFlags(time);
+
         for (int i = 0; i < flag.size(); ++i)
         {
-            flag[i] = getContactFlags(time)[i] && time >= finalTime[i];
+            const scalar_t activeAfter = std::max(finalTime[i], footPlacementEnableAfterTime_);
+            flag[i] = contactFlags[i] && time >= activeAfter;
         }
+
         return flag;
     }
+    // ended
 
+    
     bool PerceptiveLeggedReferenceManager::getLatestReferencePaths(
         std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>>& rawBasePath,
         std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>>& terrainAwareBasePath) const
@@ -394,6 +506,18 @@ namespace ocs2::legged_robot
         }
 
         debugInfo = latestFootPlacementDebugInfo_;
+        return true;
+    }
+
+    bool PerceptiveLeggedReferenceManager::getLatestTrajectoryDebugInfo(TrajectoryDebugInfo& debugInfo) const
+    {
+        std::lock_guard lock(latestReferenceTrajectoriesMutex_);
+        if (!hasLatestReferenceTrajectories_)
+        {
+            return false;
+        }
+
+        debugInfo = latestTrajectoryDebugInfo_;
         return true;
     }
 } // namespace legged

@@ -9,13 +9,15 @@
 #include <controller_interface/controller_interface.hpp>
 #include <control_input_msgs/msg/inputs.hpp>
 #include <ocs2_quadruped_controller/FSM/StateOCS2.h>
+#include <ocs2_quadruped_controller/FSM/StateOcs2Warmup.h>
 #include <ocs2_quadruped_controller/control/CtrlComponent.h>
 
 namespace ocs2::legged_robot {
     struct FSMStateList {
         std::shared_ptr<FSMState> invalid;
         std::shared_ptr<StatePassive> passive;
-        std::shared_ptr<StateOCS2> fixedDown;
+        std::shared_ptr<StateOcs2Warmup> fixedDown;
+        std::shared_ptr<StateOCS2> ocs2;
     };
 
     class Ocs2QuadrupedController final : public controller_interface::ControllerInterface {

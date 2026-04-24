@@ -134,7 +134,8 @@ namespace ocs2::legged_robot
         ctrl_comp_->setupStateEstimate(estimator_type_);
 
         state_list_.passive = std::make_shared<StatePassive>(ctrl_interfaces_);
-        state_list_.fixedDown = std::make_shared<StateOCS2>(ctrl_interfaces_, ctrl_comp_);
+        state_list_.fixedDown = std::make_shared<StateOcs2Warmup>(ctrl_interfaces_, ctrl_comp_);
+        state_list_.ocs2 = std::make_shared<StateOCS2>(ctrl_interfaces_, ctrl_comp_);
 
         return CallbackReturn::SUCCESS;
     }
@@ -239,6 +240,8 @@ namespace ocs2::legged_robot
             return state_list_.passive;
         case FSMStateName::FIXEDDOWN:
             return state_list_.fixedDown;
+        case FSMStateName::OCS2:
+            return state_list_.ocs2;
         default:
             return state_list_.invalid;
         }

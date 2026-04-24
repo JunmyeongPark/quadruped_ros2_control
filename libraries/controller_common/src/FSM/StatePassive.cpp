@@ -11,25 +11,33 @@ StatePassive::StatePassive(CtrlInterfaces& ctrl_interfaces) : FSMState(
 
 void StatePassive::enter()
 {
-    for (auto i : ctrl_interfaces_.joint_torque_command_interface_)
+    constexpr double hold_kp = 20.0;
+    constexpr double hold_kd = 2.5;
+    const bool has_joint_state = ctrl_interfaces_.joint_position_state_interface_.size() ==
+                                 ctrl_interfaces_.joint_position_command_interface_.size();
+
+    for (size_t i = 0; i < ctrl_interfaces_.joint_torque_command_interface_.size(); ++i)
     {
-        std::ignore = i.get().set_value(0.0);
+        std::ignore = ctrl_interfaces_.joint_torque_command_interface_[i].get().set_value(0.0);
     }
-    for (auto i : ctrl_interfaces_.joint_position_command_interface_)
+    for (size_t i = 0; i < ctrl_interfaces_.joint_position_command_interface_.size(); ++i)
     {
-        std::ignore = i.get().set_value(0.0);
+        const double hold_position = has_joint_state
+                                         ? ctrl_interfaces_.joint_position_state_interface_[i].get().get_optional().value()
+                                         : 0.0;
+        std::ignore = ctrl_interfaces_.joint_position_command_interface_[i].get().set_value(hold_position);
     }
-    for (auto i : ctrl_interfaces_.joint_velocity_command_interface_)
+    for (size_t i = 0; i < ctrl_interfaces_.joint_velocity_command_interface_.size(); ++i)
     {
-        std::ignore = i.get().set_value(0.0);
+        std::ignore = ctrl_interfaces_.joint_velocity_command_interface_[i].get().set_value(0.0);
     }
-    for (auto i : ctrl_interfaces_.joint_kp_command_interface_)
+    for (size_t i = 0; i < ctrl_interfaces_.joint_kp_command_interface_.size(); ++i)
     {
-        std::ignore = i.get().set_value(0.0);
+        std::ignore = ctrl_interfaces_.joint_kp_command_interface_[i].get().set_value(hold_kp);
     }
-    for (auto i : ctrl_interfaces_.joint_kd_command_interface_)
+    for (size_t i = 0; i < ctrl_interfaces_.joint_kd_command_interface_.size(); ++i)
     {
-        std::ignore = i.get().set_value(1.0);
+        std::ignore = ctrl_interfaces_.joint_kd_command_interface_[i].get().set_value(hold_kd);
     }
     ctrl_interfaces_.control_inputs_.command = 0;
 }

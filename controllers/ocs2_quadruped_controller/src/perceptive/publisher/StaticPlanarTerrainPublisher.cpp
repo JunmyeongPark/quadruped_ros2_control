@@ -16,6 +16,7 @@
 #include <regex>
 #include <sstream>
 #include <stdexcept>
+#include <cstdlib>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -58,6 +59,15 @@ std::vector<double> parseDoubles(const std::string& text) {
     values.push_back(value);
   }
   return values;
+}
+
+std::string expandHomeDirectory(std::string path) {
+  if (!path.empty() && path.front() == '~') {
+    if (const char* home = std::getenv("HOME")) {
+      path.replace(0, 1, home);
+    }
+  }
+  return path;
 }
 
 std::unordered_map<std::string, std::string> parseAttributes(const std::string& tag) {
@@ -336,8 +346,12 @@ class StaticPlanarTerrainPublisher final : public rclcpp::Node {
  public:
   StaticPlanarTerrainPublisher()
       : Node("planar_terrain_publisher") {
+    const char* sceneRootEnv = std::getenv("UNITREE_MUJOCO_SCENE_ROOT");
+    const std::string defaultSceneFile = expandHomeDirectory(
+        sceneRootEnv != nullptr ? std::string(sceneRootEnv) + "/basic_step.xml"
+                                : "~/unitree_mujoco/unitree_robots/go2/basic_step.xml");
     const auto sceneFile = this->declare_parameter<std::string>(
-        "scene_xml", "/home/tony/unitree_mujoco/unitree_robots/go2/basic_step.xml");
+        "scene_xml", defaultSceneFile);
     const auto topic = this->declare_parameter<std::string>(
         "terrain_topic", "/convex_plane_decomposition_ros/planar_terrain");
     const auto frameId = this->declare_parameter<std::string>("frame_id", "odom");

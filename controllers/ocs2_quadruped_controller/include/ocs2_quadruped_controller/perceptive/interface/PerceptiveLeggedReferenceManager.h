@@ -16,6 +16,9 @@ namespace ocs2::legged_robot
     class PerceptiveLeggedReferenceManager : public SwitchedModelReferenceManager
     {
     public:
+        using position_path_t = std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>>;
+        using foot_position_paths_t = feet_array_t<position_path_t>;
+
         struct FootPlacementDebugInfo
         {
             scalar_t time = 0.0;
@@ -24,6 +27,19 @@ namespace ocs2::legged_robot
             std::array<size_t, 4> polygonVertexCounts{};
             feet_array_t<scalar_t> projectionHeights{};
             feet_array_t<scalar_t> initStandFinalTimes{};
+        };
+
+        struct TrajectoryDebugInfo
+        {
+            scalar_t time = 0.0;
+            scalar_array_t sampleTimes;
+            position_path_t rawBasePath;
+            position_path_t terrainAwareBasePath;
+            foot_position_paths_t rawFootTargetPaths{};
+            foot_position_paths_t terrainAwareFootTargetPaths{};
+            foot_position_paths_t nominalFootholdPaths{};
+            foot_position_paths_t projectionPaths{};
+            feet_array_t<scalar_array_t> footholdTimes{};
         };
 
         PerceptiveLeggedReferenceManager(CentroidalModelInfo info, std::shared_ptr<GaitSchedule> gaitSchedulePtr,
@@ -43,6 +59,19 @@ namespace ocs2::legged_robot
             std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>>& terrainAwareBasePath) const;
 
         bool getLatestFootPlacementDebugInfo(FootPlacementDebugInfo& debugInfo) const;
+        bool getLatestTrajectoryDebugInfo(TrajectoryDebugInfo& debugInfo) const;
+        
+        // added
+        void setFootPlacementEnableAfterTime(scalar_t time)
+        {
+            footPlacementEnableAfterTime_ = time;
+        }
+
+        scalar_t getFootPlacementEnableAfterTime() const
+        {
+            return footPlacementEnableAfterTime_;
+        }
+        // end
 
     protected:
         void modifyReferences(scalar_t initTime, scalar_t finalTime, const vector_t& initState,
@@ -79,6 +108,13 @@ namespace ocs2::legged_robot
         std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>> latestRawBasePath_;
         std::vector<vector3_t, Eigen::aligned_allocator<vector3_t>> latestTerrainAwareBasePath_;
         FootPlacementDebugInfo latestFootPlacementDebugInfo_;
+        TrajectoryDebugInfo latestTrajectoryDebugInfo_;
         bool hasLatestReferenceTrajectories_ = false;
+
+    // added
+    private:
+        scalar_t footPlacementEnableAfterTime_ = 0.0;
+    // ended
+    
     };
 } // namespace legged
