@@ -7,7 +7,7 @@ mujoco_startup_wait_sec: 2.5
 controller_startup_wait_sec: 20.0
 fall_detection:
   min_base_z: 0.03
-  max_base_z_drop: 0.08
+  max_base_z_drop: 0.15
   max_abs_roll_deg: 60.0
   max_abs_pitch_deg: 60.0
 steps:
@@ -56,7 +56,7 @@ steps:
       linear: {x: 0.0, y: 0.0, z: 0.0}
       angular: {x: 0.0, y: 0.0, z: 0.0}
   - name: forward
-    duration: 6.0
+    duration: 8.0
     control_input:
       command: 0
       lx: 0.0

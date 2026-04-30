@@ -108,7 +108,38 @@ namespace ocs2::legged_robot
 
                     if (!numerics::almost_eq(standSelectionTime, lastStandMiddleTime))
                     {
-                        vector3_t footPos = getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
+                        const bool isInitialStandingPhase =
+                            (standStartTime < initTime && initTime < standFinalTime);
+
+                        vector3_t footPos;
+
+                        const vector3_t nominalPos =
+                            getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
+
+                        if (isInitialStandingPhase)
+                        {
+                            footPos = endEffectorKinematicsPtr_->getPosition(initState)[leg];
+
+                            const scalar_t bodyY =
+                                centroidal_model::getBasePose(initState, info_)(1);
+                            const scalar_t measAbsY = std::abs(footPos.y() - bodyY);
+                            const scalar_t nomAbsY  = std::abs(nominalPos.y() - bodyY);
+
+                            if (nomAbsY > 0.04 && measAbsY < 0.75 * nomAbsY)
+                            {
+                                footPos = nominalPos;
+                            }
+
+                            if (const auto terrainHeight = sampleTerrainHeight(footPos.x(), footPos.y()))
+                            {
+                                footPos.z() = *terrainHeight;
+                            }
+                        }
+                        else
+                        {
+                            footPos = nominalPos;
+                        }
+                        // vector3_t footPos = getNominalFoothold(leg, standSelectionTime, initState, targetTrajectories);
                         auto penaltyFunction = [](const vector3_t& /*projectedPoint*/) { return 0.0; };
                         const auto projection = getBestPlanarRegionAtPositionInWorld(
                             footPos, planarTerrain_.planarRegions, penaltyFunction);

@@ -1,0 +1,39 @@
+{
+  "scenario": "standing_trot_forward_dev_v2",
+  "success": true,
+  "task_completion_success": true,
+  "fall_reason": null,
+  "time_to_failure": null,
+  "duration_executed": 16.000266944996838,
+  "distance_xy": 1.9300060816385045,
+  "mean_forward_velocity": 0.12062336761462612,
+  "path_length": 2.112329164077667,
+  "body_forward_path_length": 1.9418581800084251,
+  "body_lateral_path_length": -0.035933848297806256,
+  "body_frame_forward_progress": 1.9149785737505498,
+  "body_frame_lateral_progress": -0.24037582498646498,
+  "initial_window_sec": 2.0,
+  "initial_window_body_forward_path_length": 0.006481304120356854,
+  "initial_window_body_lateral_path_length": -9.014056432134711e-05,
+  "command_active_window_start_sec": 5.0,
+  "command_active_window_end_sec": 13.0,
+  "command_active_body_forward_path_length": 1.9163100786633818,
+  "command_active_body_lateral_path_length": -0.02400627501371543,
+  "command_active_body_frame_forward_progress": 1.8943900020172644,
+  "command_active_body_frame_lateral_progress": -0.22145179328588221,
+  "start_pose": [
+    -0.27368274331092834,
+    0.004006553441286087,
+    0.49556460976600647
+  ],
+  "end_pose": [
+    1.643226981163025,
+    -0.22044964134693146,
+    0.4556310772895813
+  ],
+  "roll_rms_deg": 0.8797743172839569,
+  "pitch_rms_deg": 4.364611117955083,
+  "yaw_rms_deg": 7.688342333753837,
+  "min_base_z": 0.454080730676651,
+  "base_z_std": 0.04136239677734931
+}

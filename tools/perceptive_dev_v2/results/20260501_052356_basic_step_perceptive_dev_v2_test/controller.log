@@ -1,0 +1,979 @@
+[INFO] [launch]: All log files can be found below /home/jourmain/.ros/log/2026-05-01-05-23-59-317987-jourmainpc-54794
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rviz2-1]: process started with pid [54847]
+[INFO] [robot_state_publisher-2]: process started with pid [54848]
+[INFO] [ros2_control_node-3]: process started with pid [54849]
+[INFO] [spawner-4]: process started with pid [54850]
+[INFO] [planar_terrain_visualizer-5]: process started with pid [54851]
+[INFO] [planar_terrain_publisher-6]: process started with pid [54852]
+[robot_state_publisher-2] [INFO] [1777580639.508257429] [robot_state_publisher]: Robot initialized
+[ros2_control_node-3] [INFO] [1777580639.509156048] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-3] [INFO] [1777580639.513664637] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-3] [INFO] [1777580639.515306735] [controller_manager]: update rate is 1000 Hz
+[ros2_control_node-3] [INFO] [1777580639.515320822] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-3] [INFO] [1777580639.515325130] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-3] [WARN] [1777580639.515382037] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[planar_terrain_publisher-6] [INFO] [1777580639.580042247] [planar_terrain_publisher]: Publishing static planar terrain from '/home/jourmain/unitree_mujoco/unitree_robots/go2/basic_step.xml' to '/convex_plane_decomposition_ros/planar_terrain' with 3 planar regions (resolution=0.030 m, smoothing_radius=0.060 m, publish_rate=0.00 Hz).
+[ros2_control_node-3] [INFO] [1777580639.687690980] [controller_manager]: Received robot description from topic.
+[ros2_control_node-3] [INFO] [1777580639.693809336] [controller_manager]: Loading hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580639.699186058] [controller_manager]: Loaded hardware 'UnitreeSystem' from plugin 'hardware_unitree_sdk2/HardwareUnitree'
+[ros2_control_node-3] [INFO] [1777580639.699272721] [controller_manager]: Initialize hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580639.704715596] [controller_manager.hardware_component.system.UnitreeSystem]:  network_interface: lo, domain: 1
+[ros2_control_node-3] 1777580639.706181 [1] ros2_contr: selected interface "lo" is not multicast-capable: disabling multicast
+[rviz2-1] [INFO] [1777580639.755335512] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-1] [INFO] [1777580639.755405083] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-1] [INFO] [1777580639.769821985] [rviz2]: Stereo is NOT SUPPORTED
+[ros2_control_node-3] [INFO] [1777580639.810565627] [controller_manager]: Successful initialization of hardware 'UnitreeSystem'
+[ros2_control_node-3] [INFO] [1777580639.811247600] [resource_manager]: 'configure' hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580639.811257548] [resource_manager]: Successful 'configure' of hardware 'UnitreeSystem'
+[ros2_control_node-3] [INFO] [1777580639.811269922] [resource_manager]: 'activate' hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580639.811275242] [resource_manager]: Successful 'activate' of hardware 'UnitreeSystem'
+[spawner-4] [INFO] [1777580639.811255795] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-3] [INFO] [1777580639.811323242] [controller_manager]: Registering statistics for : UnitreeSystem
+[ros2_control_node-3] [INFO] [1777580639.811377314] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[ros2_control_node-3] [INFO] [1777580640.063119117] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-3] [INFO] [1777580640.063177978] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-3] [INFO] [1777580640.068899197] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/robot_control.yaml 
+[spawner-4] [INFO] [1777580640.077777002] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-3] [INFO] [1777580640.078780820] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-3] [INFO] [1777580640.078865770] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-3] [INFO] [1777580640.087819198] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-3] [INFO] [1777580640.088798760] [controller_manager]: Successfully switched controllers!
+[spawner-4] [INFO] [1777580640.090758385] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-4]: process has finished cleanly [pid 54850]
+[INFO] [spawner-7]: process started with pid [55013]
+[spawner-7] [INFO] [1777580640.584466165] [spawner_imu_sensor_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-3] [INFO] [1777580642.086705297] [controller_manager]: Loading controller : 'imu_sensor_broadcaster' of type 'imu_sensor_broadcaster/IMUSensorBroadcaster'
+[ros2_control_node-3] [INFO] [1777580642.086751384] [controller_manager]: Loading controller 'imu_sensor_broadcaster'
+[ros2_control_node-3] [INFO] [1777580642.087764660] [controller_manager]: Controller 'imu_sensor_broadcaster' node arguments: --ros-args --params-file /home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/robot_control.yaml 
+[spawner-7] [INFO] [1777580642.097731112] [spawner_imu_sensor_broadcaster]: Loaded imu_sensor_broadcaster
+[ros2_control_node-3] [INFO] [1777580642.098559660] [controller_manager]: Configuring controller: 'imu_sensor_broadcaster'
+[ros2_control_node-3] [INFO] [1777580642.100437061] [controller_manager]: Activating controllers: [ imu_sensor_broadcaster ]
+[ros2_control_node-3] [INFO] [1777580642.100702360] [controller_manager]: Successfully switched controllers!
+[spawner-7] [INFO] [1777580642.102445157] [spawner_imu_sensor_broadcaster]: Configured and activated imu_sensor_broadcaster
+[INFO] [spawner-7]: process has finished cleanly [pid 55013]
+[INFO] [spawner-8]: process started with pid [55064]
+[spawner-8] [INFO] [1777580642.563301451] [spawner_ocs2_quadruped_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1777580643.095536337] [spawner_ocs2_quadruped_controller]: Setting controller param "params_file" to "['/tmp/tmpbbifva9s_ocs2_quadruped_controller.yaml']" for ocs2_quadruped_controller
+[ros2_control_node-3] [INFO] [1777580643.098317898] [controller_manager]: Loading controller : 'ocs2_quadruped_controller' of type 'ocs2_quadruped_controller/Ocs2QuadrupedController'
+[ros2_control_node-3] [INFO] [1777580643.098340551] [controller_manager]: Loading controller 'ocs2_quadruped_controller'
+[ros2_control_node-3] [INFO] [1777580643.180978106] [controller_manager]: Controller 'ocs2_quadruped_controller' node arguments: --ros-args --params-file /home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/robot_control.yaml --params-file /tmp/tmpbbifva9s_ocs2_quadruped_controller.yaml 
+[ros2_control_node-3] [INFO] [1777580643.187701430] [ocs2_quadruped_controller]: Controller Manager Update Rate: 500 Hz
+[ros2_control_node-3] [LeggedInterface] Loading task file: "/home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/ocs2/task.info"
+[ros2_control_node-3] [LeggedInterface] Loading Pinocchio model from: "/home/jourmain/ros2_ws/install/go2_description/share/go2_description/urdf/robot.urdf"
+[ros2_control_node-3] [LeggedInterface] Loading target command settings from: "/home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/ocs2/reference.info"
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/ALL_FOOT_position/cppad_generated/ALL_FOOT_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/ALL_FOOT_velocity/cppad_generated/ALL_FOOT_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/ALL_FOOT_orientation/cppad_generated/ALL_FOOT_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/dynamics_systemFlowMap/cppad_generated/dynamics_systemFlowMap_lib.so
+[ros2_control_node-3] WARNING: Loaded at least one default value in matrix: "Q"
+[ros2_control_node-3] WARNING: Loaded at least one default value in matrix: "R"
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_position/cppad_generated/FL_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_velocity/cppad_generated/FL_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_orientation/cppad_generated/FL_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_position/cppad_generated/FR_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_velocity/cppad_generated/FR_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_orientation/cppad_generated/FR_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_position/cppad_generated/RL_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_velocity/cppad_generated/RL_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_orientation/cppad_generated/RL_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_position/cppad_generated/RR_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_velocity/cppad_generated/RR_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_orientation/cppad_generated/RR_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_position/cppad_generated/FL_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_velocity/cppad_generated/FL_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FL_foot_orientation/cppad_generated/FL_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_position/cppad_generated/FR_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_velocity/cppad_generated/FR_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/FR_foot_orientation/cppad_generated/FR_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_position/cppad_generated/RL_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_velocity/cppad_generated/RL_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RL_foot_orientation/cppad_generated/RL_foot_orientation_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_position/cppad_generated/RR_foot_position_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_velocity/cppad_generated/RR_foot_velocity_lib.so
+[ros2_control_node-3] [CppAdInterface] Loading Shared Library: /home/jourmain/ocs2_cpp_ad/go2/RR_foot_orientation/cppad_generated/RR_foot_orientation_lib.so
+[ros2_control_node-3] WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+[ros2_control_node-3] WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+[ros2_control_node-3] [INFO] [1777580643.237882178] [gait_manager]: GaitManager is ready.
+[ros2_control_node-3] WARNING: Failed to set threads priority (one possible reason could be that the user and the group permissions are not set properly.)
+[ros2_control_node-3] [INFO] [1777580643.240722459] [ocs2_quadruped_controller]: MRT initialized. MPC thread started.
+[ros2_control_node-3] [INFO] [1777580643.245130569] [ocs2_quadruped_controller]: Using Ground Truth Estimator
+[spawner-8] [INFO] [1777580643.247977302] [spawner_ocs2_quadruped_controller]: Loaded ocs2_quadruped_controller
+[ros2_control_node-3] [INFO] [1777580643.248831940] [controller_manager]: Configuring controller: 'ocs2_quadruped_controller'
+[ros2_control_node-3] [INFO] [1777580643.251777178] [controller_manager]: Activating controllers: [ ocs2_quadruped_controller ]
+[ros2_control_node-3] [INFO] [1777580643.252844956] [controller_manager]: Successfully switched controllers!
+[spawner-8] [INFO] [1777580643.254971756] [spawner_ocs2_quadruped_controller]: Configured and activated ocs2_quadruped_controller
+[INFO] [spawner-8]: process has finished cleanly [pid 55064]
+[ros2_control_node-3] [WARN] [1777580645.773159128] [controller_manager]: Overrun might occur, Total time : 3500.422 us (Expected < 1000.000 us) --> Read time : 4.658 us, Update time : 3379.585 us, Write time : 116.179 us
+[ros2_control_node-3] [WARN] [1777580645.773204874] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 1000 Hz. The loop took 3.613944 ms (missed cycles : 4).
+[ros2_control_node-3] [WARN] [1777580647.175989538] [controller_manager]: Overrun might occur, Total time : 2338.497 us (Expected < 1000.000 us) --> Read time : 5.360 us, Update time : 2257.735 us, Write time : 75.402 us
+[ros2_control_node-3] [WARN] [1777580647.176026607] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 1000 Hz. The loop took 2.435837 ms (missed cycles : 3).
+[ros2_control_node-3] [INFO] [1777580647.192992192] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.194687981] [ocs2_quadruped_controller]: Switched from passive to fixed stand
+[ros2_control_node-3] [INFO] [1777580647.212898917] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.232920849] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.253070431] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.272910491] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.293136868] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.313023536] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.333132602] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.352905445] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.372930623] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.392882173] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.412864621] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.432893476] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.452911050] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.472895321] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.492893478] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.512898198] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.532874705] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.552954305] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.572878914] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.592891990] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.612912349] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.632925474] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.652901239] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.672898255] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.692897123] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.712897635] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.732910490] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.752876858] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.772902376] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.792872221] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.812899172] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.832876801] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.852904364] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.872952204] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.892912551] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.912895569] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.932967976] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.952933853] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.972935447] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580647.992932232] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.012907826] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.032915682] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.052971678] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.073014639] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.092941092] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.112933608] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.132947245] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.153007328] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.172954229] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.192932750] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.212981772] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.232985290] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.252937140] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.272978148] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.292889922] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.312931121] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.332919980] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.352887860] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.372886939] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.392874387] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.412928529] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.432927067] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.452877875] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.472890229] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.492967886] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.512883167] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.532922322] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.552979069] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.572936590] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.592991574] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.612930389] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.632927976] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.652874025] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.672879065] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.692879977] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.712912499] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.732884597] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.752875641] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.772907642] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.792871755] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.812896903] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.832900411] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.852890112] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.872918265] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.892886547] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.912920982] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.932881048] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.952933427] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.972920603] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580648.992909703] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.012978564] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.032894446] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.052942487] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.072898154] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.092919645] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.112908455] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.132908435] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.152918224] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.172913997] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.192950867] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.212960245] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.232961598] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.252888481] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.272928056] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.292986326] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.312887020] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.332894945] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.352922828] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.372873486] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.392905667] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.412953578] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.432892293] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.452902573] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.472867558] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.492914206] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.512860235] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.532888890] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.552990952] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.572881807] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.592914910] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.612923216] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.632902959] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.652902919] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.672892971] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.692925292] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.712891550] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.732916617] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.752910907] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.772910877] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.792919444] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.812906631] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.832884670] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.852886794] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.872877888] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.892929185] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.912908257] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.932907716] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.952916082] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.972932504] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580649.992866671] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.012887630] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.032924290] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.052978061] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.072890948] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.092930663] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.112865200] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.132915165] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.133684241] [ocs2_quadruped_controller]: Switched from fixed stand to OCS2 State
+[ros2_control_node-3] [INFO] [1777580650.135715260] [ocs2_quadruped_controller]: Waiting for the initial policy ...
+[ros2_control_node-3] [INFO] [1777580650.140792168] [GaitManager]: Switch to gait: standing_trot
+[ros2_control_node-3] [INFO] [1777580650.153003391] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.168704357] [ocs2_quadruped_controller]: Initial policy has been received.
+[ros2_control_node-3] [WARN] [1777580650.168877753] [controller_manager]: Overrun might occur, Total time : 33225.762 us (Expected < 1000.000 us) --> Read time : 4.248 us, Update time : 33127.267 us, Write time : 94.247 us
+[ros2_control_node-3] [WARN] [1777580650.168900055] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 1000 Hz. The loop took 33.309305 ms (missed cycles : 34).
+[ros2_control_node-3] [INFO] [1777580650.169862395] [ocs2_quadruped_controller]: [FootPlacementDebug] t=6.884 contact=[1,1,1,1] active=[0,0,0,0] poly=[16,16,16,16] proj_z=[0.000,0.000,0.000,0.000] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580650.172993413] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.192976491] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.212999174] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.233017179] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.252951806] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.272966504] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.292985040] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.312970974] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.332969972] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.352976024] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.372926100] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.392946149] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.412906695] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.432992657] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.452945579] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.472939668] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.493013848] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.512938697] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.532899484] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.552997158] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.572974897] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.592938108] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.612950862] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.632941194] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.652947266] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.671695593] [ocs2_quadruped_controller]: [FootPlacementDebug] t=7.396 contact=[1,1,1,1] active=[0,0,0,0] poly=[16,16,16,16] proj_z=[0.200,0.200,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580650.673004254] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.692971713] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.712956385] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.732958359] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.752957868] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.772939895] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.792953762] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.812925328] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.833014927] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.852950436] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.872947091] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.892980985] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.912968832] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.932949006] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.952914181] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.972978592] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580650.992947344] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.012941693] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.032989363] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.053017477] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.072953276] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.092927949] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.112938749] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.133012488] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.152934562] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.172996238] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.173714469] [ocs2_quadruped_controller]: [FootPlacementDebug] t=7.884 contact=[1,1,1,1] active=[0,0,0,0] poly=[16,16,16,16] proj_z=[0.200,0.200,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580651.192942047] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.213021036] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.232981752] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.252934904] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.272954832] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.292921369] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.312940566] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.332965182] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.352915089] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.373084347] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.392969011] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.412959062] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.432947691] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.452925289] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.472942592] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.493002615] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.512976907] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.532923948] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.553016182] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.572964375] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.592930140] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.612975706] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.632966489] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.653008569] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.672947725] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.673695070] [ocs2_quadruped_controller]: [FootPlacementDebug] t=8.352 contact=[0,1,1,0] active=[0,0,0,0] poly=[0,16,16,0] proj_z=[nan,0.200,0.200,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580651.692948967] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.712980587] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.732967413] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.752964728] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.772958316] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.792967754] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.812913182] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.832945503] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.852959860] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.873001319] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.892917762] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.912953199] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.932903235] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.952980861] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.972939764] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580651.992977936] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.012925288] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.032932061] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.052974901] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.072948382] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.092924868] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.112965083] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.132925138] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.152938774] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.172971736] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.173753527] [ocs2_quadruped_controller]: [FootPlacementDebug] t=8.884 contact=[0,1,1,0] active=[0,0,0,0] poly=[0,16,16,0] proj_z=[nan,0.200,0.200,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580652.192928746] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.212942041] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.232906935] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.253007905] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.272935499] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.292944887] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.312980995] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.332956669] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.352966919] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.372969243] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.392998559] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.412923708] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.432938666] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.452964846] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.472963714] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.492937425] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.512923649] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.532972300] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.552977801] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.572933869] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.592971960] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.612949769] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.632956231] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.652932747] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.672925333] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.675697747] [ocs2_quadruped_controller]: [FootPlacementDebug] t=9.376 contact=[1,1,1,1] active=[0,0,0,0] poly=[16,16,16,16] proj_z=[0.200,0.200,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580652.692959548] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.712943949] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.733003291] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.752963706] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.772926977] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.792988143] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.812982572] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.832935674] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.852983765] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.872956143] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.892981180] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.912963858] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.932975801] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.953030323] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.972941617] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580652.992934193] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.012918153] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.032924445] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.052994937] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.072978436] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.092926829] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.112922601] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.132949091] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.152982224] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.172972155] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.175754958] [ocs2_quadruped_controller]: [FootPlacementDebug] t=9.890 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.200,nan,nan,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580653.192957848] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.212950163] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.232979809] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.252933302] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.272961285] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.292949583] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.312935787] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.332970682] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.352947930] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.372914847] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.392977425] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.412922292] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.432965914] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.452965543] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.472985621] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.492962768] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.512888969] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.532917052] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.552968940] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.572966615] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.593067916] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.612973719] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.632958881] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.652913606] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.672924526] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.677706429] [ocs2_quadruped_controller]: [FootPlacementDebug] t=10.380 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.200,nan,nan,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580653.692922302] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.712939785] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.732962458] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.752956867] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.772946889] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.792919677] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.812953481] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.832882067] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.852963851] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.872944184] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.892933724] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.912937531] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.932957479] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.952935798] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.972958351] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580653.992955315] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.012938664] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.032942210] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.052955415] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.072966285] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.092909649] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.112927652] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.132964111] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.152923765] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.172919327] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.179692824] [ocs2_quadruped_controller]: [FootPlacementDebug] t=10.856 contact=[1,1,1,1] active=[1,1,1,1] poly=[16,16,16,16] proj_z=[0.200,0.200,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580654.192961646] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.212929946] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.232922362] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.252922863] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.272953450] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.292916902] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.312950204] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.332898146] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.352933583] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.372909668] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.392934665] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.413039542] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.432964551] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.452958960] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.472953650] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.492932450] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.512898336] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.532941066] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.552963398] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.573001480] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.592920657] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.612955944] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.632946426] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.652931277] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.672971893] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.679699815] [ocs2_quadruped_controller]: [FootPlacementDebug] t=11.366 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.200,0.200,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580654.692900850] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.712933391] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.732962596] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.752930876] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.772961443] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.792928481] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.812947417] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.832942087] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.852906259] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.872949891] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.892942117] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.912895088] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.932932238] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.952913613] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.972915947] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580654.992936916] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.012951193] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.032928711] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.052985347] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.072946203] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.092954518] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.112918440] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.132915194] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.152996297] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.172893212] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.181689243] [ocs2_quadruped_controller]: [FootPlacementDebug] t=11.834 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.200,0.200,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580655.192955359] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.212955709] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.232912678] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.252914482] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.272921895] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.292916114] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.312923909] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.332910844] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.352936342] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.372922425] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.392938936] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.412928206] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.432895865] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.452912055] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.472934487] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.492934837] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.512884943] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.532898589] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.553087945] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.572934265] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.592921251] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.612976504] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.632942340] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.652952008] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.672943722] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.681701862] [ocs2_quadruped_controller]: [FootPlacementDebug] t=12.350 contact=[1,1,1,1] active=[1,1,1,1] poly=[16,16,16,16] proj_z=[0.200,0.200,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580655.692984258] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.712918494] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.732913104] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.752980080] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.772929144] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.792941827] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.812893797] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.832962125] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.852957707] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.872888045] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.893008392] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.912920546] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.932917891] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.952964488] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.973013931] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580655.992916508] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.012921807] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.032944981] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.052987951] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.072936534] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.092980847] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.112902028] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.132893963] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.152968703] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.172931503] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.183716764] [ocs2_quadruped_controller]: [FootPlacementDebug] t=12.830 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.200,nan,nan,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580656.192922215] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.212937584] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.232923286] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.252919028] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.272937012] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.292904891] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.312886235] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.332946358] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.352916903] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.372931430] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.392931159] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.412898637] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.432958760] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.452889058] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.472953650] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.492946726] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.512905198] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.532938731] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.552974227] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.572943439] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.592964187] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.612942967] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.632919633] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.652935983] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.672925042] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.683704042] [ocs2_quadruped_controller]: [FootPlacementDebug] t=13.348 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580656.692917959] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.712918590] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.732948145] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.752937735] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.772921765] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.792959145] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.812945699] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.832970836] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.852935970] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.872904430] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.892931080] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.912946128] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.932902185] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.952931320] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.972939144] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580656.992912053] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.012938091] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.032909918] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.053007190] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.072935104] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.092902302] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.112980879] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.132942928] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.152907811] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.172968154] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.185742306] [ocs2_quadruped_controller]: [FootPlacementDebug] t=13.862 contact=[1,1,1,1] active=[1,1,1,1] poly=[16,16,16,16] proj_z=[0.100,0.100,0.200,0.200] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580657.192951683] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.212934410] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.232950800] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.252916495] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.272902058] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.292947683] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.312940519] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.332972689] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.352939326] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.372914338] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.392959343] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.412902956] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.432912473] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.452961295] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.472893427] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.492897634] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.512912572] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.532921478] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.553014132] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.572920976] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.592939631] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.612976680] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.632914222] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.652928048] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.672954888] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.687732547] [ocs2_quadruped_controller]: [FootPlacementDebug] t=14.356 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.100,0.200,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580657.692916725] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.712948645] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.732926252] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.752919680] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.773030538] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [WARN] [1777580657.774808020] [controller_manager]: Overrun might occur, Total time : 1158.620 us (Expected < 1000.000 us) --> Read time : 3.817 us, Update time : 1048.873 us, Write time : 105.930 us
+[ros2_control_node-3] [WARN] [1777580657.774835422] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 1000 Hz. The loop took 1.244531 ms (missed cycles : 2).
+[ros2_control_node-3] [INFO] [1777580657.793441099] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.812963671] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.832944825] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.852959733] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.872923083] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.892899739] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.912935305] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.932928272] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.952938871] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.972981531] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580657.992925555] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.012938749] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.032915906] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.052985095] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.072973303] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.092922206] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.112954907] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.132896597] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.152926552] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.172939706] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.187700113] [ocs2_quadruped_controller]: [FootPlacementDebug] t=14.858 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.100,0.100,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580658.192959603] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.212933073] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.232941879] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.253002773] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.272913404] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.292928903] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.312934432] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.332906730] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.352950982] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.372916958] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.392921776] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.412953345] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.432899774] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.452934418] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.472893932] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.492942212] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.512888400] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.532956207] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.552978659] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.572978818] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.592962307] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.612963418] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.632935435] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.652898405] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.672935303] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.689706752] [ocs2_quadruped_controller]: [FootPlacementDebug] t=15.366 contact=[1,1,1,1] active=[1,1,1,1] poly=[16,16,16,16] proj_z=[0.100,0.100,0.100,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580658.692881361] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.712982621] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.732915455] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.753012717] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.772931784] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.792972841] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.812921584] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.832970575] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.852914629] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.872936490] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.892960494] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.912908386] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.932957117] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.952896112] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.972972605] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580658.992959910] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.012942798] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.032914193] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.053043726] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.072918189] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.092988661] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.112942323] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.132999600] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.152935018] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.172955376] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.191690887] [ocs2_quadruped_controller]: [FootPlacementDebug] t=15.878 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580659.192953301] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.212970122] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.232933823] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.252974078] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.272932950] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.292972834] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.312935062] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.332993301] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.352963114] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.373008438] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.392971598] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.412916965] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.432922134] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.452924117] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.472956317] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] ERROR:  Maximum number of working set recalculations performed
+[ros2_control_node-3] [INFO] [1777580659.492914698] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.512924365] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.532968578] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.552946916] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.572941054] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.592949660] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.612987130] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.633041822] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.652967341] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.672895004] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.691702571] [ocs2_quadruped_controller]: [FootPlacementDebug] t=16.386 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580659.692958954] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.712902998] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.733014056] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.752890413] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.772949824] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.792933783] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.812943470] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.832964710] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.852993954] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.872965169] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.892976690] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.912911216] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.932971679] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.952936402] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.972943004] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580659.992920070] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.012934045] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.032934666] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.053039081] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.072947679] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.092907502] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.112943860] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.132921868] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.152967252] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.172909523] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.192946021] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.193719846] [ocs2_quadruped_controller]: [FootPlacementDebug] t=16.894 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580660.212954215] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.232933836] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.252929587] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.272962548] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.292959351] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.312941136] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.332963648] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.352928571] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.372957715] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.392932757] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.412996917] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.432916094] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.452928827] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.472934758] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.492996503] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.512918345] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.532912824] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.552984979] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.572960682] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.592960912] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.613014031] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.632944329] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.652981428] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.672929088] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.692911555] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.695693686] [ocs2_quadruped_controller]: [FootPlacementDebug] t=17.360 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.100,0.100,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580660.712929387] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.732955435] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.752945676] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.772905790] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.792943320] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.812959099] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.832975770] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.852904935] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.872921506] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.892909102] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.912954837] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.932938024] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.952972088] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.972935658] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580660.992960444] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.012937941] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.032944021] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.053023971] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.073016375] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.092939670] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.112901628] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.132956620] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.152935660] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.172953312] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.192918686] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.195723711] [ocs2_quadruped_controller]: [FootPlacementDebug] t=17.868 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.100,0.100,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580661.212916561] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.232906271] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.252887835] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.272939441] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.293008921] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.312929340] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.332947513] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.353007535] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.372918206] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.392949695] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.412900902] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.432949893] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.452923462] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.472945433] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.492954910] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.512908491] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.532891929] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.552973752] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.572926833] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.592985803] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.612965153] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.632975021] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.652948760] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.672894387] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.692928671] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.697706726] [ocs2_quadruped_controller]: [FootPlacementDebug] t=18.388 contact=[0,1,1,0] active=[0,1,1,0] poly=[0,16,16,0] proj_z=[nan,0.100,0.100,nan] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580661.712914463] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.732945070] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.752895385] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.772961519] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.792899751] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.812962499] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.832894109] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.852956515] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.872911490] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.892922008] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.912911778] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.932915164] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.952922557] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.972950518] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580661.992966908] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.012901254] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.032990721] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.052991762] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.072936837] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.092935043] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.113001266] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.132907168] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.152943706] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.172934628] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.192954033] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.199690470] [ocs2_quadruped_controller]: [FootPlacementDebug] t=18.890 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580662.212928835] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.232946146] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.252934683] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.272946925] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.292956863] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.312975437] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.332919851] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.352991194] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.372990883] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.392975883] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.412939213] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.432980029] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.452931036] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.472983654] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.492970267] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.512888232] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.532925300] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.552999960] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.572963019] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.592942970] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.612950744] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.632945213] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.652937787] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.672985576] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.692984934] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.699699410] [ocs2_quadruped_controller]: [FootPlacementDebug] t=19.402 contact=[1,0,0,1] active=[1,0,0,1] poly=[16,0,0,16] proj_z=[0.100,nan,nan,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[ros2_control_node-3] [INFO] [1777580662.712956008] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.732958111] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.752994819] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.772997163] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.792953169] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.812934823] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.832973986] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.852960028] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.872991386] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.893003598] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.912941931] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.932932993] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.952950405] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.972937009] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580662.992960632] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.012930103] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.032954598] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.053006945] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.072934518] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.092950367] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.112901624] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.132941007] [ocs2_quadruped_controller]: Twist count: 100
+[ros2_control_node-3] [INFO] [1777580663.201683182] [ocs2_quadruped_controller]: [FootPlacementDebug] t=19.880 contact=[1,1,1,1] active=[1,1,1,1] poly=[16,16,16,16] proj_z=[0.100,0.100,0.100,0.100] init_stand_final=[9.500,9.500,9.500,9.500]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ros2_control_node-3] [INFO] [1777580663.273675259] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-3] [INFO] [1777580663.273732296] [controller_manager]: Shutdown request received....
+[ros2_control_node-3] [INFO] [1777580663.273753766] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-3] [INFO] [1777580663.273772121] [controller_manager]: Deactivating controller 'ocs2_quadruped_controller'
+[ros2_control_node-3] [INFO] [1777580663.273850599] [controller_manager]: Shutting down controller 'ocs2_quadruped_controller'
+[ros2_control_node-3] [INFO] [1777580663.273984951] [controller_manager]: Deactivating controller 'imu_sensor_broadcaster'
+[ros2_control_node-3] [INFO] [1777580663.274008616] [controller_manager]: Shutting down controller 'imu_sensor_broadcaster'
+[ros2_control_node-3] [INFO] [1777580663.274041087] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[robot_state_publisher-2] [INFO] [1777580663.273678044] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rviz2-1] [INFO] [1777580663.273676661] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planar_terrain_visualizer-5] [INFO] [1777580663.273678465] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planar_terrain_publisher-6] [INFO] [1777580663.273730573] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2_control_node-3] [INFO] [1777580663.274083647] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-3] [INFO] [1777580663.274114795] [resource_manager]: 'deactivate' hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580663.274135274] [resource_manager]: Successful 'deactivate' of hardware 'UnitreeSystem'
+[ros2_control_node-3] [INFO] [1777580663.274139071] [resource_manager]: 'shutdown' hardware 'UnitreeSystem' 
+[ros2_control_node-3] [INFO] [1777580663.274142848] [resource_manager]: Successful 'shutdown' of hardware 'UnitreeSystem'
+[ros2_control_node-3] [INFO] [1777580663.274189366] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-3] [ERROR] [1777580663.274312237] [controller_manager.pal_statistics]: Exception in publisher thread: context cannot be slept with because it's invalid!. Aborting!
+[ros2_control_node-3] [INFO] [1777580663.277439136] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-3] [INFO] [1777580663.277449596] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-3] [INFO] [1777580663.279088909] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-3] [INFO] [1777580663.279096233] [controller_manager.pal_statistics]: publish_async_failures_ 1
+[ros2_control_node-3] terminate called without an active exception
+[ros2_control_node-3] Stack trace (most recent call last):
+[ros2_control_node-3] #20   Object "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", at 0xffffffffffffffff, in 
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 54848]
+[INFO] [planar_terrain_visualizer-5]: process has finished cleanly [pid 54851]
+[INFO] [planar_terrain_publisher-6]: process has finished cleanly [pid 54852]
+[INFO] [rviz2-1]: process has finished cleanly [pid 54847]
+[ERROR] [ros2_control_node-3]: process[ros2_control_node-3] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ros2_control_node-3]: sending signal 'SIGTERM' to process[ros2_control_node-3]
+[ERROR] [ros2_control_node-3]: process has died [pid 54849, exit code -15, cmd '/opt/ros/jazzy/lib/controller_manager/ros2_control_node --ros-args --params-file /home/jourmain/ros2_ws/install/go2_description/share/go2_description/config/robot_control.yaml -r ~/robot_description:=/robot_description'].

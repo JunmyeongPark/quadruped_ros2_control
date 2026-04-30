@@ -28,7 +28,7 @@ def launch_process(command: str, log_path: Path):
             ["bash", "-lc", command],
             stdout=log_file,
             stderr=subprocess.STDOUT,
-            preexec_fn=os.setsid,
+            start_new_session=True,
         )
     return process
 
@@ -36,11 +36,20 @@ def launch_process(command: str, log_path: Path):
 def stop_process(process: subprocess.Popen):
     if process.poll() is not None:
         return
-    os.killpg(os.getpgid(process.pid), signal.SIGINT)
     try:
-        process.wait(timeout=8)
-    except subprocess.TimeoutExpired:
-        os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+        pgid = os.getpgid(process.pid)
+    except ProcessLookupError:
+        return
+    for sig, timeout in [(signal.SIGINT, 8), (signal.SIGTERM, 5), (signal.SIGKILL, 3)]:
+        try:
+            os.killpg(pgid, sig)
+        except ProcessLookupError:
+            break
+        try:
+            process.wait(timeout=timeout)
+            return
+        except subprocess.TimeoutExpired:
+            pass
 
 
 def run_shell(command: str, *, timeout: float = 10.0):

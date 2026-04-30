@@ -62,7 +62,7 @@ mpc
 
   debugPrint                      false
 
-  mpcDesiredFrequency             100  ; [Hz]
+  mpcDesiredFrequency             10  ; [Hz]
   mrtDesiredFrequency             1000 ; [Hz] Useless
 }
 
